@@ -1,0 +1,13 @@
+{
+  "name": "pelican-test-art-history",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《鹈鹕测试》——人类自古以来就痴迷于画鹈鹕骑自行车 (Zero-dependency Canvas 2D + Web Audio code film)",
+  "scripts": {
+    "audit": "node tools/audit.mjs",
+    "shot": "node tools/shot.mjs",
+    "inspect": "node tools/inspect.mjs",
+    "render:audio": "node tools/render-audio.mjs",
+    "render:video": "node tools/render-video.mjs"
+  }
+}

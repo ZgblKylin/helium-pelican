@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>《鹈鹕测试》——人类自古以来就痴迷于画鹈鹕骑自行车</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <main class="stage-wrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </main>
+    <footer class="controls" aria-label="播放控制栏">
+      <button id="btn-play" class="btn" type="button">▶ 播放</button>
+      <div class="scrub-wrap">
+        <input id="scrub" type="range" min="0" max="143" step="0.05" value="0" aria-label="进度条">
+      </div>
+      <span id="time-readout" class="time-readout">00:00 / 02:23</span>
+      <span id="era-readout" class="era-readout">00 · 序章</span>
+      <button id="btn-mute" class="btn" type="button">🔊 音效</button>
+      <button id="btn-export" class="btn btn-export" type="button">● 录制并导出 WebM</button>
+      <span id="export-status" class="export-status"></span>
+    </footer>
+  </div>
+
+  <!-- Core modules (ordered classic scripts so direct file:// opening works with zero bundler/CORS!) -->
+  <script src="src/beat.js"></script>
+  <script src="src/kit.js"></script>
+  <script src="src/ink.js"></script>
+  <script src="src/rig.js"></script>
+  <script src="src/audio/synth.js"></script>
+
+  <!-- Intro, Outro & 21 Era Scenes -->
+  <script src="src/scenes/intro.js"></script>
+  <script src="src/scenes/01-sahara.js"></script>
+  <script src="src/scenes/02-egypt.js"></script>
+  <script src="src/scenes/03-han.js"></script>
+  <script src="src/scenes/04-tang.js"></script>
+  <script src="src/scenes/05-song.js"></script>
+  <script src="src/scenes/06-qingming.js"></script>
+  <script src="src/scenes/07-maya.js"></script>
+  <script src="src/scenes/08-mughal.js"></script>
+  <script src="src/scenes/09-bada.js"></script>
+  <script src="src/scenes/10-wayang.js"></script>
+  <script src="src/scenes/11-ukiyoe.js"></script>
+  <script src="src/scenes/12-vangogh.js"></script>
+  <script src="src/scenes/13-munch.js"></script>
+  <script src="src/scenes/14-bauhaus.js"></script>
+  <script src="src/scenes/15-nosferatu.js"></script>
+  <script src="src/scenes/16-oscilloscope.js"></script>
+  <script src="src/scenes/17-pixel.js"></script>
+  <script src="src/scenes/18-chat.js"></script>
+  <script src="src/scenes/19-vaporwave.js"></script>
+  <script src="src/scenes/20-shortvideo.js"></script>
+  <script src="src/scenes/21-svg.js"></script>
+  <script src="src/scenes/outro.js"></script>
+
+  <!-- Main Stage Splicer, Player Loop & WebM Exporter -->
+  <script src="src/main.js"></script>
+</body>
+</html>
