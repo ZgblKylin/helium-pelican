@@ -1,0 +1,285 @@
+:root {
+  --bg: #0c0d10;
+  --bar-bg: rgba(16, 18, 24, 0.92);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #eef1f5;
+  --muted: #98a2b3;
+  --accent: #e7b861;
+  --accent-strong: #f4cb77;
+  --danger: #e2554a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#stage-wrap {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+#stage {
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #000;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+#controls {
+  width: 100%;
+  height: 52px;
+  background: var(--bar-bg);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  z-index: 20;
+}
+
+#controls button {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  height: 34px;
+  padding: 0 11px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+#controls button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+#btn-play {
+  width: 38px;
+  padding: 0;
+  font-size: 14px;
+}
+
+#btn-mute {
+  width: 38px;
+  padding: 0;
+  font-size: 15px;
+}
+
+#btn-export {
+  background: rgba(231, 184, 97, 0.16) !important;
+  border-color: rgba(231, 184, 97, 0.45) !important;
+  color: #ffe2a4 !important;
+  font-weight: 500;
+}
+
+#btn-export:hover {
+  background: rgba(231, 184, 97, 0.28) !important;
+}
+
+#btn-export.recording {
+  background: rgba(226, 85, 74, 0.26) !important;
+  border-color: rgba(226, 85, 74, 0.7) !important;
+  color: #ffd0cc !important;
+}
+
+#era-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 210px;
+  max-width: 280px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#era-num {
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111317;
+  background: var(--accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+#era-name {
+  font-size: 13px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#timeline-wrap {
+  flex: 1 1 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+#scrubber {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+#scrubber::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 3px rgba(231, 184, 97, 0.22);
+  cursor: pointer;
+}
+
+#era-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.era-tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#time-label {
+  font-family: "Consolas", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 96px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#export-banner {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#export-banner[hidden] {
+  display: none;
+}
+
+.export-card {
+  width: 420px;
+  background: #171a21;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+.export-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.export-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.export-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.export-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #f8dc94);
+  transition: width 0.08s linear;
+}
+
+#btn-cancel-export {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+body.headless #controls,
+body.headless #export-banner {
+  display: none !important;
+}
+
+body.headless #stage-wrap {
+  padding: 0;
+}
+
+body.headless #stage {
+  width: 1920px;
+  height: 1080px;
+  max-width: none;
+  max-height: none;
+  box-shadow: none;
+}

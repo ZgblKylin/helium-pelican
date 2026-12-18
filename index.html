@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《鹈鹕测试》——人类自古以来就痴迷于画鹈鹕骑自行车</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </div>
+
+    <div id="controls" aria-label="播放控制栏">
+      <button id="btn-play" type="button" title="播放 / 暂停 (空格)">
+        <span id="play-icon">▶</span>
+      </button>
+
+      <div id="era-badge">
+        <span id="era-num">INTRO</span>
+        <span id="era-name">引言 · 《鹈鹕骑行艺术通史》</span>
+      </div>
+
+      <div id="timeline-wrap">
+        <input id="scrubber" type="range" min="0" max="143" step="0.01" value="0" aria-label="进度条" />
+        <div id="era-ticks"></div>
+      </div>
+
+      <span id="time-label">00:00 / 02:23</span>
+
+      <button id="btn-mute" type="button" title="静音 / 取消静音">🔊</button>
+
+      <button id="btn-export" type="button" title="录制完整带声 WebM 视频">
+        <span id="export-label">录制导出 WebM</span>
+      </button>
+    </div>
+
+    <div id="export-banner" hidden>
+      <div class="export-card">
+        <div class="export-title">正在录制完整成片 (WebM)</div>
+        <div class="export-sub" id="export-status">准备离线合成音频与画布流…</div>
+        <div class="export-progress-track">
+          <div class="export-progress-fill" id="export-progress"></div>
+        </div>
+        <button id="btn-cancel-export" type="button">取消录制</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core -->
+  <script src="src/beat.js"></script>
+  <script src="src/kit.js"></script>
+  <script src="src/rig.js"></script>
+
+  <!-- Scenes -->
+  <script src="src/scenes/intro.js"></script>
+  <script src="src/scenes/s01_sahara.js"></script>
+  <script src="src/scenes/s02_egypt.js"></script>
+  <script src="src/scenes/s03_han.js"></script>
+  <script src="src/scenes/s04_tang.js"></script>
+  <script src="src/scenes/s05_song.js"></script>
+  <script src="src/scenes/s06_qingming.js"></script>
+  <script src="src/scenes/s07_maya.js"></script>
+  <script src="src/scenes/s08_mughal.js"></script>
+  <script src="src/scenes/s09_bada.js"></script>
+  <script src="src/scenes/s10_wayang.js"></script>
+  <script src="src/scenes/s11_ukiyo.js"></script>
+  <script src="src/scenes/s12_vangogh.js"></script>
+  <script src="src/scenes/s13_munch.js"></script>
+  <script src="src/scenes/s14_bauhaus.js"></script>
+  <script src="src/scenes/s15_nosferatu.js"></script>
+  <script src="src/scenes/s16_oscilloscope.js"></script>
+  <script src="src/scenes/s17_pixel.js"></script>
+  <script src="src/scenes/s18_chat.js"></script>
+  <script src="src/scenes/s19_vaporwave.js"></script>
+  <script src="src/scenes/s20_shortvideo.js"></script>
+  <script src="src/scenes/s21_svg.js"></script>
+  <script src="src/scenes/outro.js"></script>
+
+  <!-- Procedural Audio -->
+  <script src="audio/synth.js"></script>
+
+  <!-- Orchestrator -->
+  <script src="src/main.js"></script>
+</body>
+</html>
