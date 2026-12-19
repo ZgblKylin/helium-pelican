@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鹈鹕测试 · The Pelican Test</title>
+  <script>
+    if (new URLSearchParams(window.location.search).has('headless')) {
+      document.documentElement.classList.add('headless');
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage-wrap" aria-label="鹈鹕测试动画舞台">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+  </main>
+
+  <footer id="controls" role="region" aria-label="播放控制栏">
+    <button id="btn-play" class="ctrl-btn ctrl-primary" type="button" title="播放 / 暂停 (Space)" aria-label="播放或暂停">
+      <span class="icon-play" aria-hidden="true">▶</span>
+      <span class="icon-pause" aria-hidden="true">❚❚</span>
+    </button>
+
+    <div class="era-readout" aria-live="polite">
+      <span id="era-label">开场 · Intro</span>
+      <span id="era-sub">《鹈鹕骑行艺术通史》</span>
+    </div>
+
+    <div class="timeline-wrap">
+      <input
+        id="scrubber"
+        type="range"
+        min="0"
+        max="143"
+        step="0.01"
+        value="0"
+        aria-label="时间轴进度条"
+      />
+      <span id="timecode" class="timecode">00:00 / 02:23</span>
+    </div>
+
+    <button id="btn-mute" class="ctrl-btn" type="button" title="静音 / 取消静音 (M)" aria-label="静音开关" aria-pressed="false">
+      <span class="mute-on" aria-hidden="true">🔊</span>
+      <span class="mute-off" aria-hidden="true">🔇</span>
+    </button>
+
+    <button id="btn-record" class="ctrl-btn ctrl-record" type="button" title="从头录制并导出带配乐的 WebM 成片">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="record-label">录制并导出 WebM</span>
+    </button>
+
+    <span id="record-status" class="record-status" aria-live="polite"></span>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

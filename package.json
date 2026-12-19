@@ -1,0 +1,22 @@
+{
+  "name": "pelican-test",
+  "version": "1.0.0",
+  "description": "《鹈鹕测试》——人类自古以来就痴迷于画鹈鹕骑自行车 (deterministic Canvas 2D art-history animation)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "audit": "node tools/audit-static.mjs",
+    "shot": "node tools/shot.mjs",
+    "sheet": "node tools/sheet.mjs",
+    "sheet:previews": "node tools/sheet.mjs --mode previews",
+    "sheet:scroll": "node tools/sheet.mjs --mode scroll",
+    "sheet:crossings": "node tools/sheet.mjs --mode crossings",
+    "sheet:io": "node tools/sheet.mjs --mode intro-outro",
+    "render": "node tools/render-mp4.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Unlicense"
+}
