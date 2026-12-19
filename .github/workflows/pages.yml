@@ -1,0 +1,111 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry-1.outputs.page_url || steps.deployment-retry-2.outputs.page_url || steps.deployment-retry-3.outputs.page_url }}
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Checkout boost
+        uses: actions/checkout@v7
+        with:
+          ref: boost
+          path: boost
+          fetch-depth: 1
+
+      - name: Checkout swarm
+        uses: actions/checkout@v7
+        with:
+          ref: swarm
+          path: swarm
+          fetch-depth: 1
+
+      - name: Stage static site
+        run: |
+          set -euo pipefail
+          mkdir -p _site/master _site/boost _site/swarm
+          cp home/index.html _site/index.html
+
+          cp index.html styles.css _site/master/
+          cp -R src _site/master/
+
+          cp boost/index.html boost/styles.css _site/boost/
+          cp -R boost/src boost/audio _site/boost/
+
+          cp swarm/index.html swarm/styles.css _site/swarm/
+          cp -R swarm/src swarm/audio _site/swarm/
+
+          touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/master/index.html
+          test -f _site/boost/index.html
+          test -f _site/swarm/index.html
+          test -f _site/master/src/audio/synth.js
+          test -f _site/boost/audio/synth.js
+          test -f _site/swarm/audio/engine.js
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+      # deploy-pages 可能在刚上传后读到空的 artifact 列表（actions/deploy-pages#451）。
+      # 只重试部署并逐次等待；重试上传会产生两个 github-pages artifact。
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before Pages deployment retry 1
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 10
+
+      - name: Retry Pages deployment 1
+        id: deployment-retry-1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before Pages deployment retry 2
+        if: steps.deployment-retry-1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry Pages deployment 2
+        id: deployment-retry-2
+        if: steps.deployment-retry-1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before Pages deployment retry 3
+        if: steps.deployment-retry-2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry Pages deployment 3
+        id: deployment-retry-3
+        if: steps.deployment-retry-2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
