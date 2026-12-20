@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "《鹈鹕测试》——人类自古以来就痴迷于画鹈鹕骑自行车（21时代代码动画短片）",
   "private": true,
-  "license": "Unlicense",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "shot": "node tools/shot.mjs",
     "sheet": "node tools/sheet.mjs",
